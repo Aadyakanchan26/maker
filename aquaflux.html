@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AquaFlux &mdash; Aadya Kanchan</title>
-<link rel="stylesheet" href="paper.css?v=20261202b">
+<link rel="stylesheet" href="paper.css?v=20261203a">
 </head>
 <body>
 <div class="content">
@@ -113,6 +113,19 @@
 <h4>a) Base geometry</h4>
 
 <p>I began by exploring different base geometries, testing cuboidal, triangular, cylindrical, and conical shapes. Eventually, I settled on a cylindro-conical geometry with a tapering end, which allowed for more stable vortex formation.</p>
+
+<div class="row row-3" style="max-width:620px">
+<div class="cell"><a class="tile" href="aquaflux/geom-cubical.png"><img src="aquaflux/geom-cubical.png" alt="Simulated vortex inside a cubical chamber, the core breaking up against the flat walls"></a>
+<p class="caption">Cubical</p></div>
+<div class="cell"><a class="tile" href="aquaflux/geom-triangular.png"><img src="aquaflux/geom-triangular.png" alt="Simulated vortex inside a triangular chamber, the swirl pulled out of shape by the corners"></a>
+<p class="caption">Triangular</p></div>
+<div class="cell"><a class="tile" href="aquaflux/geom-conical.png"><img src="aquaflux/geom-conical.png" alt="Simulated vortex inside a conical chamber, winding down to a narrow core at the outlet"></a>
+<p class="caption">Conical</p></div>
+</div>
+
+<p>Sharp-edged geometries, cubical and triangular, disrupt tangential momentum. That causes flow separation, secondary vortices and high turbulence losses, all of which weaken coherent vortex formation and reduce discharge efficiency.</p>
+
+<p>Smooth axisymmetric shapes, such as the conical, promote vortex initiation but still suffer from angular momentum decay, caused by wall friction and a lack of guided swirl, which limits sustained high-velocity core formation.</p>
 
 <h4>b) Vane angle</h4>
 
@@ -228,6 +241,11 @@
 
 <p><strong>Dimensioning.</strong> Outlet diameter 6.3 cm &middot; chamber diameter 14 cm &middot; chamber height 14 cm &middot; inlet diameter 9 cm.</p>
 
+<div class="row-full" style="max-width:600px">
+<a href="aquaflux/depth-vortex-formation.png" style="display:block;max-width:600px"><img src="aquaflux/depth-vortex-formation.png" alt="Three chambers of increasing depth with a discharge curve over them: too shallow causes core breakdown, an optimum sits in the middle, and too deep lets the vortex dissipate" class="scanbig"></a>
+<p class="caption">How the depth dimension affected vortex formation. Longer vortex development allows full angular momentum build-up, but excess depth causes vortex energy dissipation.</p>
+</div>
+
 <p><strong>Ratio of dimensions for vortex formation.</strong> <span class="eq"><em>D</em><sub>o</sub> / <em>D</em><sub>c</sub> = 0.4&ndash;0.5</span> &middot; <span class="eq"><em>H</em> / <em>D</em><sub>c</sub> = 0.8&ndash;1.2</span> &middot; <span class="eq"><em>D</em><sub>i</sub> / <em>D</em><sub>c</sub> = 0.3&ndash;0.5</span></p>
 
 <h3>3. Prototyping &amp; Testing</h3>
@@ -242,6 +260,11 @@
 <a class="tile" style="flex-grow:0.562" href="videos/aquaflux-vortex-test.mp4"><video controls preload="metadata"><source src="videos/aquaflux-vortex-test.mp4" type="video/mp4">Your browser does not support this video.</video></a>
 <a class="tile" style="flex-grow:1.767" href="videos/aquaflux-water-channel-test.mp4"><video controls preload="metadata"><source src="videos/aquaflux-water-channel-test.mp4" type="video/mp4">Your browser does not support this video.</video></a>
 </div>
+<div class="row-full" style="max-width:700px">
+<a href="aquaflux/discharge-efficiency-chart.png" style="display:block;max-width:700px"><img src="aquaflux/discharge-efficiency-chart.png" alt="Grouped bar chart of efficiency increase for the normal vortex, layered vortex 1 and layered vortex 2 under low, medium and high flow: 22, 25 and 32 percent at low, 63, 77 and 79.2 at medium, and 79, 83.3 and 89 at high" class="scanbig"></a>
+<p class="caption">Discharge rate efficiency compared across the three optimised configurations.</p>
+</div>
+
 <div class="row row-1">
 <div class="cell"><a class="tile" href="aquaflux/device-variants.png"><img src="aquaflux/device-variants.png" alt="Four panels: normal vortex device, layered vortex device design 1, layered vortex device design 2, and parallel vortex device"></a></div>
 </div>
@@ -256,7 +279,12 @@
 <div class="cell" style="flex-grow:1.965"><a class="tile" href="aquaflux/govt-meeting.jpg"><img src="aquaflux/govt-meeting.jpg" alt="Presenting the device across a table to the Joint Commissioner and a colleague"></a>
 <p class="caption">Presentation to the Joint Commissioner, Bengaluru North City Corporation.</p></div>
 </div>
-<!-- WAITING ON AADYA: she mentioned two new pictures for this section on the call, but the Google Doc leaves it "as is from the previous GitHub" and gives no images. Ask her which two. -->
+<div class="row row-2" style="max-width:820px">
+<div class="cell" style="flex-grow:1.768"><a class="tile" href="aquaflux/cad-adaptor-parallel.png"><img src="aquaflux/cad-adaptor-parallel.png" alt="CAD model of the drainage adaptor for a parallel grate inlet: a slotted grate panel running into the circular device collar"></a>
+<p class="caption">Adaptor for a parallel grate inlet.</p></div>
+<div class="cell" style="flex-grow:1.584"><a class="tile" href="aquaflux/cad-adaptor-perpendicular.png"><img src="aquaflux/cad-adaptor-perpendicular.png" alt="CAD model of the drainage adaptor for a perpendicular grate inlet: a slotted box offset from the circular device collar by a short channel"></a>
+<p class="caption">Adaptor for a perpendicular grate inlet.</p></div>
+</div>
 
 <h3>5. Surface drainage algorithm</h3>
 
