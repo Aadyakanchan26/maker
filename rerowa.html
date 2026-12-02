@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReRoWa &mdash; Aadya Kanchan</title>
+<link rel="stylesheet" href="paper.css?v=20261202b">
+</head>
+<body>
+<div class="content">
+
+<div class="header" id="top">
+<p class="eyebrow"><a href="index.html">Aadya Kanchan / Maker Portfolio</a></p>
+<h1>ReRoWa</h1>
+</div>
+<div class="tabs">
+<a href="index.html">Home</a>
+<a href="niri.html">NIRI</a>
+<a href="aquaflux.html">AquaFlux</a>
+<a href="arogya.html">Arogya Dx</a>
+<a href="rerowa.html" class="here">ReRoWa</a>
+<a href="gis.html">GIS Groundwater</a>
+</div>
+
+<h2>Overview</h2>
+
+<div class="side">
+<div class="words">
+<p>Every home RO purifier wastes 2&ndash;4 liters of water to produce 1 liter of drinking water. In a typical household, that adds up to 40&ndash;50 liters a day sent straight down the drain. This reject water is high in total dissolved solids (TDS), so it isn&rsquo;t fit to drink, but it can be used for mopping, flushing, washing cars, and watering plants.</p>
+<p>ReRoWa (<strong>Re</strong>using <strong>RO</strong> Reject <strong>Wa</strong>ter) is a compact, wall-mounted tank that automatically captures rejected water from any connected purifier. To eliminate the need for a bulky, high-capacity storage container, it uses a three-layer superabsorbent foam core that can absorb 300&ndash;500 times its own weight in water. The stored water is released through a tap-linked mechanical press, making the entire system energy-independent and requiring no electricity. Integrated sensors display the volume of water collected and its TDS levels, helping users determine the most appropriate reuse applications based on water quality.</p>
+<p>Its novel design and approach to RO reject-water capture and reuse have been granted a utility patent.</p>
+</div>
+<div class="pic">
+<a class="frame" href="rerowa/device-3d.png"><img src="rerowa/device-3d.png" alt="3D render of the ReRoWa tank seen from above with the lid off: a red rectangular housing holding stacked foam layers, a compression plate, a support mesh and an outlet tap on the side"></a>
+<p class="caption">3D design of the device: housing, layered foam core, support mesh, compression plate and tap.</p>
+</div>
+</div>
+
+<h2>The Problem</h2>
+
+<p>Bengaluru, my city, runs a deficit of more than 500 million liters of water every day, and India as a whole faces high to extremely high water stress. Households lose an estimated 250&ndash;800 liters a day through leaks, running taps, and poor management. More than scarcity, irresponsible consumption is the key challenge, especially in household-level water crises. RO reject is one of the largest single, easily fixable sources. Despite growing awareness, there is no convenient domestic system to capture it, and few people know how much TDS their RO reject actually contains or what it is safe to use for.</p>
+
+<p>Put simply, the gaps in the current systems are threefold: existing solutions require bulky storage tanks, rely on pumps, valves, and electricity, or cannot be directly retrofitted to existing RO purifiers.</p>
+
+<h2>Design</h2>
+
+<p>The key challenge was eliminating bulky storage containers with a compact, wall-mounted design that could be retrofitted to existing RO purifiers. The second was adapting superabsorbent foam cores to store large volumes of reject water and release it on demand through a simple mechanical mechanism.</p>
+
+<ul>
+<li><strong>Automatic collection:</strong> a &frac12;-inch inlet clips onto the RO purifier&rsquo;s existing reject pipe, and water enters by gravity. No plumbing changes are needed.</li>
+<li><strong>Foam core instead of a big tank:</strong> a hybrid foam core holds water inside a wall-mounted housing.</li>
+<li><strong>Non-electric release:</strong> turning the tap drives a pulley system that squeezes the foam, so water comes out without a pump.</li>
+<li><strong>Smart feedback:</strong> a TDS sensor below the mesh measures how many dissolved solids the stored water contains. The buzzer tells the user what the water suits best: plants if the TDS is lower, and mopping, flushing, or washing a vehicle if it is higher. A level sensor in the same space shows when the foam is full. Once water starts collecting below the mesh, the buzzer tells the user to draw water from the tap, which frees space in the foam for more reject water.</li>
+</ul>
+
+<h3>1. System architecture</h3>
+
+<div class="row-full" style="max-width:760px">
+<a href="rerowa/system-architecture.png" style="display:block;max-width:760px"><img src="rerowa/system-architecture.png" alt="Block diagram: start leads to the RO purifier, then to the multilayer foam, then to a microcontroller that is linked to an LCD and to the flow and TDS sensors, and on to the LED and buzzer, then the tap-actuated lever, then end" class="scanbig"></a>
+<p class="caption">System architecture of the smart foam-based RO reject recovery system.</p>
+</div>
+
+<h3>2. The multilayer foam core</h3>
+
+<div class="boxes">
+<div class="box">
+<h5>Outer layers: PVA foam</h5>
+<p>Soft, compressible, and quick-drying. It actively soaks up water, gives the stack structure, and is biodegradable.</p>
+</div>
+<div class="box">
+<h5>Core: SAP gel</h5>
+<p>Sodium polyacrylate held in a breathable non-woven pouch. It stores water passively, up to 300&ndash;500 times its own weight, and lets it go gradually.</p>
+</div>
+<div class="box">
+<h5>Support mesh</h5>
+<p>The stack sits on a mesh near the tank&rsquo;s base, leaving space below for the TDS sensor and the outlet.</p>
+</div>
+</div>
+
+<h3>3. Tap-linked mechanical press</h3>
+
+<p>The press is a pulley system driven by the tap. Opening the tap winds a cord over the pulleys and pulls a rectangular compression plate down onto the foam, which squeezes the stored water out through the tap. Closing the tap releases the cord; a return spring lifts the plate, and the foam expands to soak up more reject water.</p>
+
+<h3>4. Housing</h3>
+
+<p>The housing is a rectangular tank made of high-strength, waterproof plastic to hold one day&rsquo;s RO reject. It has screw slots on the back panel for wall mounting, a rear slot to latch the incoming RO pipe, and a tap at the base.</p>
+
+<div class="row row-3">
+<div class="cell" style="flex-grow:1.26"><a class="tile" href="rerowa/view-top.png"><img src="rerowa/view-top.png" alt="Top view of the tank, looking down on the stacked foam layers, the grille and the outlet pipe"></a>
+<p class="caption">Top</p></div>
+<div class="cell" style="flex-grow:1.157"><a class="tile" href="rerowa/view-bottom.png"><img src="rerowa/view-bottom.png" alt="Bottom view of the tank with the tap on the left"></a>
+<p class="caption">Bottom</p></div>
+<div class="cell" style="flex-grow:1.931"><a class="tile" href="rerowa/view-front.png"><img src="rerowa/view-front.png" alt="Front view of the tank, with the tap projecting from the right-hand side"></a>
+<p class="caption">Front</p></div>
+</div>
+<div class="row row-3">
+<div class="cell" style="flex-grow:1.701"><a class="tile" href="rerowa/view-rear.png"><img src="rerowa/view-rear.png" alt="Rear view of the tank, with the tap projecting from the left-hand side"></a>
+<p class="caption">Rear</p></div>
+<div class="cell" style="flex-grow:1.871"><a class="tile" href="rerowa/view-left.png"><img src="rerowa/view-left.png" alt="Left side view of the plain tank wall"></a>
+<p class="caption">Left side</p></div>
+<div class="cell" style="flex-grow:1.618"><a class="tile" href="rerowa/view-right.png"><img src="rerowa/view-right.png" alt="Right side view showing three small indicator LEDs, the level markers and the tap"></a>
+<p class="caption">Right side, with indicator LEDs</p></div>
+<p class="caption rowcap">Orthographic views of the housing from the design registration drawings, June 2025.</p>
+</div>
+
+<h2>Experimentation</h2>
+
+<ol class="features">
+<li><strong>Sizing the problem.</strong> For a week, I measure how much reject water one household produces and its TDS.</li>
+<li><strong>Absorption.</strong> I weigh the foam, the gel, and the full stack dry and wet, in tap water and in reject water, to see how much water each holds.</li>
+<li><strong>Press recovery.</strong> I pour 2 L into the stack, open the tap, and measure how much water the press gives back.</li>
+<li><strong>Durability.</strong> I run 100 cycles of absorbing and pressing, and check for lost capacity and leaking gel.</li>
+<li><strong>Water quality.</strong> I sample water left in the stack for 7 days, check its TDS, and look for visible growth.</li>
+<li><strong>Sensors.</strong> I check the TDS sensor against a handheld meter and confirm the level sensor triggers the buzzer at the right point.</li>
+</ol>
+
+<div class="row-full" style="max-width:700px">
+<a href="rerowa/circuit.jpg" style="display:block;max-width:700px"><img src="rerowa/circuit.jpg" alt="Breadboard circuit diagram: an Arduino UNO wired to a buzzer, a TDS sensor, three indicator LEDs, an I2C LCD display and a turbine flow sensor" class="scanbig"></a>
+<p class="caption">Circuit for the sensing and feedback side of the device.</p>
+</div>
+
+<h3>Patent</h3>
+
+<div class="side">
+<div class="words">
+<p>Patent No. 611576, &ldquo;A Smart Foam-Based System for Efficient Recovery of RO Reject Water&rdquo;, granted to Aadya Kanchan by the Patent Office, Government of India, on 27 November 2026 (Application No. 202541065178, filed 9 July 2025).</p>
+<p><a href="rerowa/patent.pdf">Link to the patent certificate &nearr;</a></p>
+</div>
+<div class="pic" style="flex-basis:420px">
+<a class="frame" href="rerowa/patent.pdf"><img style="max-height:600px" src="rerowa/patent.jpg" alt="Patent certificate from the Patent Office, Government of India: Patent No. 611576 granted to Aadya Kanchan for a smart foam-based system for efficient recovery of RO reject water, date of grant 27 November 2026"></a>
+</div>
+</div>
+
+<h2>Impact</h2>
+
+<ul>
+<li><strong>Water saved:</strong> it can recover the 40&ndash;50 L of reject water a typical RO household wastes each day.</li>
+<li><strong>Plug and play:</strong> it fits existing home RO purifiers without retrofitting or new plumbing.</li>
+<li><strong>Awareness:</strong> live TDS readings help people learn which uses the reject water is safe for.</li>
+</ul>
+
+<h4>ReRoWa&rsquo;s water-saving potential</h4>
+
+<p>A family of three could recover around <strong>40 litres of water per day</strong> from its RO purifier for non-drinking uses. If 100 households each recovered that amount daily, they could reuse about <strong>1.46 million litres per year</strong>.</p>
+
+<h2>Vision</h2>
+
+<ul>
+<li>Scale the system into an integrated component of every domestic RO purifier, making reject-water capture and reuse effortless.</li>
+<li>Adapt the technology for larger applications, including rainwater harvesting and emergency water storage.</li>
+</ul>
+
+<p><a href="index.html">&larr; Back to all projects</a></p>
+
+</div>
+</body>
+</html>

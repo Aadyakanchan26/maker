@@ -154,7 +154,72 @@ img.scanbig { display: block; width: 100%; height: auto; margin: 0; }
    leaving a tall gap beside the text */
 .short { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; margin: 0 0 0.8em; }
 
+
+/* The technical specification, rebuilt as text: the device photograph in the
+   middle, each group of specifications reading out from it on a thin rule. */
+.cmap { display: grid; grid-template-columns: 1fr 320px 1fr; gap: 24px 38px; margin: 0 0 1.4em; }
+.cmap .hub { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: block; }
+.cmap .hub img { display: block; width: 100%; height: auto; }
+.cmap .b1 { grid-column: 1; grid-row: 1; }
+.cmap .b2 { grid-column: 3; grid-row: 1; }
+.cmap .b3 { grid-column: 1; grid-row: 2; }
+.cmap .b4 { grid-column: 3; grid-row: 2; }
+.cmap .b5 { grid-column: 2; grid-row: 3; }
+.cmap .box { position: relative; }
+.cmap .box h5 { text-align: left; font-size: 0.8em; letter-spacing: 0.09em; text-transform: uppercase; }
+.cmap .box p, .cmap .box ul { font-size: 0.93em; }
+.cmap .box::after, .cmap .box::before { content: ""; position: absolute; }
+.cmap .box::after { background: #c4bfae; }
+.cmap .box::before { width: 0; height: 0; border: 5px solid transparent; }
+/* a box to the left of the device: rule out of its right edge, arrow back into it */
+.cmap .b1::after, .cmap .b3::after { left: 100%; top: 50%; width: 38px; height: 1px; }
+.cmap .b1::before, .cmap .b3::before { left: 100%; top: 50%; margin-top: -5px; border-right-color: #c4bfae; border-left-width: 0; }
+/* a box to the right: rule out of its left edge */
+.cmap .b2::after, .cmap .b4::after { right: 100%; top: 50%; width: 38px; height: 1px; }
+.cmap .b2::before, .cmap .b4::before { right: 100%; top: 50%; margin-top: -5px; border-left-color: #c4bfae; border-right-width: 0; }
+/* the box below: rule out of its top edge */
+.cmap .b5::after { bottom: 100%; left: 50%; width: 1px; height: 24px; }
+.cmap .b5::before { bottom: 100%; left: 50%; margin-left: -5px; border-top-color: #c4bfae; border-bottom-width: 0; }
+
+/* The six iterations, one white card each: what the build looked like, the
+   circuit behind it, and what changed. */
+.iters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0 0 1.4em; }
+.iter { background: #fff; border: 1px solid #ddd9cc; padding: 12px 14px 14px; }
+.iter .n { display: block; font-size: 0.78em; letter-spacing: 0.1em; color: #666; }
+.iter h5 { margin: 0.1em 0 0.6em; font-size: 1em; }
+.iter .shot, .iter .wire { display: block; margin: 0 0 8px; }
+.iter .shot img { display: block; width: 100%; height: 132px; object-fit: cover; }
+.iter .wire img { display: block; width: 100%; height: 118px; object-fit: contain; }
+.iter .tag { margin: 0.2em 0 0.5em; font-size: 0.78em; letter-spacing: 0.06em; text-transform: uppercase; color: #666; }
+.iter p { margin: 0; font-size: 0.9em; }
+/* space held for a photograph Aadya is still to send */
+.iter .hold { display: flex; align-items: center; justify-content: center; text-align: center; border: 1px dashed #c4bfae; color: #8a8372; font-size: 0.8em; font-style: italic; padding: 6px; }
+.iter .shot.hold { height: 132px; }
+.iter .wire.hold { height: 118px; }
+
+
+/* A small table of measurements, ruled like the rest of the page. */
+table.data { width: 100%; border-collapse: collapse; margin: 0 0 0.5em; font-size: 0.92em; background: #fff; }
+table.data th, table.data td { border: 1px solid #ddd9cc; padding: 5px 9px; text-align: center; }
+table.data th { font-weight: bold; }
+table.data th:first-child, table.data td:first-child { text-align: left; }
+
+/* A panel that states a procedure and then shows the renders it produced,
+   each one labelled underneath. */
+.box .shots { margin: 0.7em 0 0; }
+.box .shots a { display: block; }
+.box .shots img { display: block; width: 100%; height: auto; }
+.box .shots .caption { margin: 3px 0 11px; font-style: normal; }
+.box .shots .caption:last-child { margin-bottom: 0; }
+
 @media (max-width: 760px) {
+  table.data { font-size: 0.85em; }
+  table.data th, table.data td { padding: 4px 5px; }
+  .cmap { display: block; }
+  .cmap .box { margin-bottom: 14px; }
+  .cmap .box::after, .cmap .box::before { display: none; }
+  .cmap .hub { margin-bottom: 14px; }
+  .iters { grid-template-columns: 1fr; }
   body { padding: 16px 22px 48px; }
   .header { display: block; }
   .header h1 { font-size: 1.6em; margin-bottom: 0.2em; }

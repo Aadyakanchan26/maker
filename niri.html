@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NIRI &mdash; Aadya Kanchan</title>
-<link rel="stylesheet" href="paper.css?v=20261022i">
+<link rel="stylesheet" href="paper.css?v=20261202b">
 </head>
 <body>
 <div class="content">
@@ -19,6 +19,7 @@
 <a href="niri.html" class="here">NIRI</a>
 <a href="aquaflux.html">AquaFlux</a>
 <a href="arogya.html">Arogya Dx</a>
+<a href="rerowa.html">ReRoWa</a>
 <a href="gis.html">GIS Groundwater</a>
 </div>
 
@@ -28,9 +29,9 @@
 <div class="words">
 <p>It all began in the summer of 2023, when I was 14. I turned on the tap, and not a single drop came out. From my balcony, I watched tanker after tanker arrive; our society&rsquo;s borewells had dried up. There were endless discussions about solutions like rainwater harvesting and percolation pits.</p>
 <p>But nothing changed.</p>
-<p>This isn&rsquo;t just my story. Bengaluru faces a daily shortage of about 500 million liters of water, and globally, around 4 billion people live under high water stress.</p>
+<p>This isn&rsquo;t just my story. Bengaluru faces a daily shortage of about 500 million liters of water, and globally, 4 billion people live under high water stress for at least a month each year.</p>
 <p>Existing solutions kept stalling for the same three reasons: large infrastructure changes, high cost and complexity, and no one taking ownership. Every solution sat at the society or government level, and nothing reached the individual tap.</p>
-<p>Through my macro and micro surveys, I found something interesting: nearly half of household water loss comes from simple misuse, not scarcity.</p>
+<p>Through my macro and micro surveys in my neighborhood, I found something interesting: nearly half of household water loss comes from simple misuse, not just scarcity.</p>
 </div>
 <div class="pic">
 <a class="frame photo" href="niri/inspiration-tanker.png"><img src="niri/inspiration-tanker.png" alt="Water tankers lined up in the society, beside an open hand under a tap with nothing coming out, captioned it all started when"></a>
@@ -39,16 +40,75 @@
 
 <h2>Objective</h2>
 
-<p>Everyone should be able to save water every day, right at their tap. By pairing affordable technology with behavioral change, I want to make responsible water use a flexible, everyday habit that scales from homes to schools, hospitals, and public infrastructure.</p>
+<p>Water conservation shouldn&rsquo;t be something we only do the night before the crisis. It should be so natural that it can integrate into our daily habits. I believe individual action matters, and everyone should be able to save water every day, right at their tap. By pairing affordable technology with behavioral change, I want to make responsible water use convenient and automatic, scaling from homes to schools, hospitals, workspaces, housing societies, and hotels.</p>
 
 <h2>System Overview</h2>
 
 <div class="side">
 <div class="words">
-<p>NIRI is a patented, IoT-enabled mechatronic water conservation system that cuts wastage through intelligent flow regulation, real-time leak detection, automatic shut-off, and behavior-driven nudges. It&rsquo;s built as a plug-in extension module that retrofits onto any existing tap or pipeline. Inside, a gear system drives a ball valve, rotating it to precise angles for fine-grained flow control. Refined over 6 iterations in 3 years, the device has 5 modes tuned to the highest-consumption points. It pairs with an AI water assistant that tracks consumption and uses the most effective methods to cut usage while maintaining comfort.</p>
+<p>NIRI is a patented, IoT-enabled mechatronic system that cuts water waste through intelligent flow regulation, real-time leak blocking, and behavior-driven nudges. It&rsquo;s a plug-in module that retrofits onto any existing tap or pipeline. Inside, a gear system drives a ball valve, rotating it to precise angles for flow control. Refined over six iterations across three years, it offers five modes tuned to reduce consumption at high-use points.</p>
+<p>Its key novelty lies in an automatic leak-blocking mechanism. By monitoring flow rate and duration, NIRI detects small leaks caused by faulty faucets or worn pipes. NIRI detects abnormal flow, from minute leaks to large uncontrolled bursts, and immediately blocks it to avoid wastage until repairs are done. It pairs with an AI water assistant that tracks and analyzes consumption and automatically sets the right mode, so conservation runs in the background without the user having to think about it, and keeps alerting the user. With 5 flexible modes, water conservation becomes more convenient and becomes a daily habit.</p>
 </div>
 <div class="pic">
 <a class="frame photo" href="niri/gear-valve-rig.png"><img src="niri/gear-valve-rig.png" alt="Keypad wired to a motor, 3D-printed gears and a ball valve clamped on a bench"></a>
+</div>
+</div>
+
+<h3>The five modes</h3>
+
+<ul class="features">
+<li><strong>Normal.</strong> In this default mode, NIRI continuously monitors water flow in real time. It helps users stay aware of their daily water usage patterns without interrupting their routine.</li>
+<li><strong>Alert.</strong> When usage crosses a preset threshold, NIRI triggers a buzzer or digital alert. This mode helps prevent overconsumption by notifying the user to take action.</li>
+<li><strong>Regulate.</strong> Taking it a step further, this mode automatically reduces or restricts water flow once the threshold is exceeded. It enforces conservation even when users forget to act.</li>
+<li><strong>Eco.</strong> Designed for times when mindful use is most critical, Eco mode caps daily usage proactively. This mode is ideal for low-supply days or sustainability-conscious users.</li>
+<li><strong>Vacation.</strong> When you&rsquo;re away, NIRI becomes your water guardian. This mode detects leaks or unusual flow and automatically blocks water to prevent damage or wastage.</li>
+</ul>
+
+<h3>Technical specification</h3>
+
+<p>Installed as a pipe extension at designated high water consumption points for efficient monitoring and control.</p>
+
+<div class="cmap">
+<div class="box b1">
+<h5>Electronic control</h5>
+<p>Enclosed circuit in a waterproof casing.</p>
+<ul>
+<li>ESP32-WROOM</li>
+<li>Battery management system</li>
+<li>Lithium battery</li>
+<li>Voltage booster</li>
+<li>Keypad</li>
+<li>OLED display</li>
+</ul>
+</div>
+<a class="hub" href="niri/device-unit.png"><img src="niri/device-unit.png" alt="The NIRI unit on a bench: a white case with a keypad and OLED display, wired across to a grey 3D-printed gear housing that turns a chrome ball valve on the pipe"></a>
+<div class="box b2">
+<h5>Valve unit</h5>
+<p>Regulates inflow of water according to mode.</p>
+<ul>
+<li>Servo motor</li>
+<li>Ball valve</li>
+<li>3D printed gears</li>
+<li>Turbine flow meter</li>
+</ul>
+</div>
+<div class="box b3">
+<h5>Power</h5>
+<p>Internal: two lithium-ion battery sets.<br>
+Nominal voltage: 3.7 V<br>
+Capacity: 1,800 mAh<br>
+External: 220 V AC to 9.0 V DC adaptor</p>
+</div>
+<div class="box b4">
+<h5>Operation</h5>
+<p>Power consumption: 0.002 kWh<br>
+Maximum flow rate: 30 L/min<br>
+Weight: 250 g</p>
+</div>
+<div class="box b5">
+<h5>Monitoring &amp; AI</h5>
+<p>Android app for monitoring.<br>
+AI tool: NIRI Assist AI</p>
 </div>
 </div>
 
@@ -58,12 +118,71 @@
 
 <div class="side">
 <div class="words">
-<p>In the ATL lab, every test and piece of feedback reshaped NIRI. I made the power supply self-sufficient with extended battery life for homes without a direct connection, simplified the controls, and rebuilt the blocking mechanism completely, moving from relays and a potentiometer to a servo-driven gear system with a ball valve.</p>
+<p>The journey began in my school&rsquo;s ATL lab (Atal Tinkering Lab), where I learned mechatronics and C++ from scratch to build NIRI. Every test, failure, and piece of feedback shaped its evolution. My prototype could barely display the flow rate before short-circuiting within 30 seconds. Since then, I&rsquo;ve explored many approaches to find the most effective conservation system: from manual regulation with potentiometers to relays in a parallel circuit, and eventually a servo-driven gear system with a ball valve. Looking back, it&rsquo;s been a pretty cool transformation!</p>
 </div>
 <div class="pic stack">
 <a class="frame" href="niri/soldering.png"><img src="niri/soldering.png" alt="Soldering components over a tangle of coloured wires on a bench"></a>
 <a class="frame" href="niri/bench-test.png"><img src="niri/bench-test.png" alt="Testing the device with tubing running into a plastic tub of water on a desk"></a>
 </div>
+</div>
+
+<h4>Six iterations of NIRI</h4>
+
+<div class="iters">
+
+<div class="iter">
+<span class="n">01</span>
+<h5>Proof of concept</h5>
+<a class="shot" href="niri/iter-01-device.png"><img src="niri/iter-01-device.png" alt="Arduino and breadboard wired to a buzzer and a blue LCD showing a reading"></a>
+<a class="wire" href="niri/iter-01-circuit.png"><img src="niri/iter-01-circuit.png" alt="Circuit for iteration one: Arduino UNO, breadboard, LCD, flow meter and pump motor"></a>
+<p class="tag">Normal + Alert mode</p>
+<p>Started with an Arduino UNO on a breadboard running off a 9V battery, with a flow meter, pump motor, LCD and buzzer. Readings varied constantly due to weak power and signal noise.</p>
+</div>
+
+<div class="iter">
+<span class="n">02</span>
+<h5>Stable power &amp; control</h5>
+<a class="shot" href="niri/iter-02-device.png"><img src="niri/iter-02-device.png" alt="The build on a tray with a blue lithium cell, relay modules and a lit green indicator"></a>
+<a class="wire" href="niri/iter-02-circuit.png"><img src="niri/iter-02-circuit.png" alt="Circuit for iteration two: Arduino UNO, LCD, sensor and flow meter"></a>
+<p class="tag">+ Regulate &middot; Eco</p>
+<p>Swapped in a 12V DC motor for steady flow and rewrote the keypad code to accept decimal limits. Recalibrated the flow sensor from k = 7 to 7.5, then used a potentiometer to test Regulate and Eco modes for manual regulation.</p>
+</div>
+
+<div class="iter">
+<span class="n">03</span>
+<h5>Automated flow control</h5>
+<a class="shot" href="niri/iter-03-device.png"><img src="niri/iter-03-device.png" alt="A white enclosure with a keypad on its face, standing in a clear plastic tub of water for testing"></a>
+<a class="wire" href="niri/iter-03-circuit.png"><img src="niri/iter-03-circuit.png" alt="Circuit for iteration three: Arduino UNO with two relay modules driving a solenoid valve"></a>
+<p>Went from manual to automatic regulation with parallel relays and a 12V solenoid valve. A half-inch threaded collar fixed the meter&ndash;valve size mismatch. Vacation mode flags unnatural consumption, like minor flow (0.1&ndash;0.9 L/min) or unusually high flow, as a leak and blocks it instantly.</p>
+</div>
+
+<div class="iter">
+<span class="n">04</span>
+<h5>IoT-ready device</h5>
+<a class="shot" href="niri/iter-04-device.png"><img src="niri/iter-04-device.png" alt="The NIRI-branded white unit with an orange 3D-printed gear housing and a flow meter on the pipe"></a>
+<a class="wire" href="niri/iter-04-circuit.png"><img src="niri/iter-04-circuit.png" alt="Circuit for iteration four: keypad and ESP32 driving a servo, with the turbine flow meter"></a>
+<p class="tag">All 5 modes &middot; Wi-Fi</p>
+<p>Moved to an ESP32 with a Li-ion cell, TP4056 BMS and MT3608 booster in a 3D-printed case. An MG995 servo turns the ball valve through a self-designed 3D-printed gear unit, with set angles for each mode. Tested the device with impurities in the water and at varying temperatures.</p>
+</div>
+
+<div class="iter">
+<span class="n">05</span>
+<h5>MVP</h5>
+<span class="shot hold">Compact device photo</span>
+<span class="wire hold">Dashboard screenshot</span>
+<p class="tag">Auto mode &middot; Dashboard</p>
+<p>Shrunk the hardware into a more compact unit and built an IoT dashboard for live usage, with no keypad input needed. Built and integrated an AI vector assistant that analyzes consumption in the background and sets the right mode by itself, so saving water happens without a thought.</p>
+</div>
+
+<div class="iter">
+<span class="n">06</span>
+<h5>Solar outdoor unit</h5>
+<span class="shot hold">Solar module photo</span>
+<span class="wire hold">Solar circuit</span>
+<p class="tag">In progress</p>
+<p>Adding a solar module that keeps the Li-ion battery topped up, so the device can sit outdoors on garden lines or rooftop tanks with no mains power or manual recharging.</p>
+</div>
+
 </div>
 
 <h4>Iteration circuits</h4>
@@ -78,13 +197,11 @@
 <div class="cell" style="flex-grow:2.985"><a class="tile" href="niri/circuit-schematic-c.png"><img src="niri/circuit-schematic-c.png" alt="Circuit schematic with two display modules added alongside the microcontroller and servo"></a></div>
 </div>
 
-<div class="row row-2">
-<div class="cell" style="flex-grow:1.777"><a class="tile" href="niri/iterations-01-05.png?v=20261022"><img src="niri/iterations-01-05.png?v=20261022" alt="Solution development process: five prototype iterations from proof of concept, through solenoid flow control, a compact circuit with a fourth mode, and the transformed device, to five modes and a ball valve"></a></div>
-</div>
-
 <h3>2. Deploying and Piloting</h3>
 
-<p>The first pilot was at my school canteen at Vidyashilp Academy. I was so worried the gears would buckle under pipe pressure that I checked on it every hour, and my teachers were sure something was wrong with me. From there, NIRI moved into hospitals and homes, where each site gave me different feedback.</p>
+<p>The first pilot was at my school, Vidyashilp Academy&rsquo;s canteen. I installed NIRI on a common pipeline connecting nine handwashing taps. Within a month, we brought daily water consumption down from 120 L to 70 L. I was so worried that the gears would buckle under the water pressure that I checked on the device every hour. My teachers were beginning to think something was wrong with me!</p>
+
+<p>From there, NIRI gradually made its way into hospital canteens, office workspaces, residential homes and government schools, with each site bringing a different set of challenges and feedback. Today, 25 units have been deployed across these settings, reducing water consumption by approximately 30% on average at each site.</p>
 
 <div class="row row-4">
 <div class="cell" style="flex-grow:0.5625"><a class="tile" href="niri/install-canteen.jpg"><img src="niri/install-canteen.jpg" alt="Reaching up to fit the device onto a pipe running along a ceiling"></a></div>
@@ -97,20 +214,19 @@
 <div class="cell" style="flex-grow:1.813"><a class="tile" href="niri/app-dashboard.jpg"><img src="niri/app-dashboard.jpg" alt="Water flow dashboard showing domestic and utensil cleaning usage in kilolitres, with normal and regulated mode compared"></a></div>
 </div>
 
-<div class="row row-2">
+<div class="row row-2" style="max-width:620px">
 <div class="cell" style="flex-grow:1.116"><a class="tile" href="niri/mvp-render.png"><img src="niri/mvp-render.png" alt="Render of a white NIRI unit mounted on a brass ball valve"></a></div>
-<div class="cell" style="flex-grow:1.79"><a class="tile" href="niri/assistant-interface.png"><img src="niri/assistant-interface.png" alt="Screens of the NIRI assistant interface showing consumption charts and controls"></a></div>
 </div>
-
-<div class="row row-2">
-<div class="cell" style="flex-grow:1.777"><a class="tile" href="niri/specs-panel.png?v=20261022"><img src="niri/specs-panel.png?v=20261022" alt="NIRI technical specifications: electronic control, valve unit, power, operation, and monitoring and AI, around a photograph of the unit fitted to a tap"></a></div>
-</div>
+<!-- WAITING ON AADYA: the ReVa dashboard image goes here, in place of the NIRI assistant / IoT screens that were removed. -->
 
 <h3>3. Validation</h3>
 
 <div class="side">
 <div class="words">
-<p>Mid-demo before 15 government engineers, I heard the familiar low rumble of a failing motor, and the demonstration stopped. I asked for a second day, came back, and earned their technical validation for the device achieving up to 30% reduction. Now I carry a spare of every component, which I call my &ldquo;motor paranoia.&rdquo;</p>
+<p>One of the biggest challenges I faced was earning the trust of the institutions I was approaching. After all, NIRI was still a system built by a high school student. I had filed for a patent, but that process would take time. I needed technical validation from a recognized body.</p>
+<p>After several back-and-forths, I was fortunate to secure an opportunity to present NIRI to the technical committee of the Rural Drinking Water and Sanitation Department. By then, NIRI had evolved into a pilot testing version.</p>
+<p>Midway through the demonstration, in front of 15 government engineers, I heard the familiar low rumble of a failing motor. My demo came to a not-so-heroic stop. I requested a second opportunity, returned with an improved device, and eventually secured their technical validation, with the engineers confirming its potential to reduce water consumption by up to 30%.</p>
+<p>Since then, I carry a spare of every critical component to every demonstration. I call it my &ldquo;motor paranoia.&rdquo;</p>
 <p><a href="niri/validation-certificate.jpg" target="_blank" rel="noopener">You can view the certificate of technical validation &nearr;</a></p>
 </div>
 <div class="pic trio">
@@ -124,25 +240,17 @@
 
 <h3>4. IP</h3>
 
-<div class="side">
-<div class="words">
 <p>Patent No. 591067, &ldquo;A Device and System for Conservation of Water&rdquo;, granted to Aadya Kanchan by the Patent Office, Government of India, on 3 June 2026 (Application No. 202441093699, filed 29 November 2024).</p>
+
+<p>Filing NIRI&rsquo;s IP taught me the intricacies of the patent filing process, from drafting my own claims to establishing its novelty. It was challenging, given the many existing water-conservation technologies. Eventually, I chose to represent my innovation myself during the hearings rather than have an attorney do it. I knew my device best, and I wanted to defend my work firsthand. It also allowed me to learn in depth about the innovations I was defending my device against.</p>
+
 <p><a href="niri/patent-grant-certificate.pdf">Link to the patent certificate &nearr;</a></p>
-</div>
-<div class="pic" style="flex-basis:420px">
-<a class="frame" href="niri/patent-grant-certificate.pdf"><img style="max-height:600px" src="niri/patent-grant-certificate.jpg" alt="Patent certificate from the Patent Office, Government of India: Patent No. 591067 granted to Aadya Kanchan for a device and system for conservation of water, date of grant 3 June 2026"></a>
-</div>
+
+<div class="row-full" style="max-width:640px;margin-left:auto;margin-right:auto">
+<a href="niri/patent-grant-certificate.pdf" style="display:block"><img src="niri/patent-grant-certificate.jpg" alt="Patent certificate from the Patent Office, Government of India: Patent No. 591067 granted to Aadya Kanchan for a device and system for conservation of water, date of grant 3 June 2026" class="scanbig"></a>
 </div>
 
 <h2>Impact</h2>
-
-<h3>Live impact dashboard</h3>
-
-<div class="row row-2">
-<div class="cell" style="flex-grow:1.736"><a class="tile" href="https://www.niriwatersolutions.com/"><img src="niri/live-dashboard.png" alt="NIRI live impact dashboard: 25 devices active, 30% reduction, 18 months active, $755.63 saved on water bills, 1,25,937.53 litres of water saved, enough for 932 people or 466 houses a day, 43.32 kg of CO2 prevented and 75.56 kWh conserved"></a></div>
-</div>
-
-<p><a href="https://www.niriwatersolutions.com/">See the live dashboard on the NIRI site &nearr;</a></p>
 
 <h3>Collaborations and deployments</h3>
 
@@ -163,12 +271,7 @@
 <div class="cell" style="flex-grow:1.333"><a class="tile" href="niri/genius-olympiad.jpg"><img src="niri/genius-olympiad.jpg" alt="Standing with the Indian flag in front of a project board at the GENIUS Olympiad"></a></div>
 <div class="cell" style="flex-grow:1.552"><a class="tile" href="niri/sjwp.jpg"><img src="niri/sjwp.jpg" alt="Group photograph at the Stockholm Junior Water Prize India event"></a></div>
 </div>
-<div class="row row-2" style="max-width:959px">
-<div class="cell" style="flex-grow:0.934"><a class="tile" href="niri/awareness-booth.png"><img src="niri/awareness-booth.png" alt="NIRI awareness stall with the device on the counter and a know your water display board"></a></div>
-<div class="cell" style="flex-grow:1.552"><a class="tile" href="niri/drop-talk.png"><img src="niri/drop-talk.png" alt="Speaking at a lectern at Drop Talk, with a slide reading a ripple starts with a drop"></a></div>
-<div class="cell" style="flex-grow:1.87"><a class="tile" href="niri/techvista.png"><img src="niri/techvista.png" alt="Group photograph in front of Techvista banners"></a></div>
-</div>
-
+<!-- WAITING ON AADYA: labels for these three outreach pictures. -->
 
 <div class="row row-2">
 <div class="cell">
@@ -177,22 +280,9 @@
 <p class="caption">1M1B Summit, UN Geneva, 2025.</p>
 </div>
 <div class="cell">
-<h4>Rethinking our relationship with water</h4>
-<iframe class="video" src="https://www.youtube.com/embed/1OcR3HDdwIs" title="TEDxGreenfield Women talk: rethinking our relationship with water" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-<p class="caption">TEDxGreenfield Women, 2026.</p>
-</div>
-</div>
-
-<div class="row row-2">
-<div class="cell">
 <h4>Let&rsquo;s Talk Water</h4>
 <iframe class="video" src="https://www.youtube.com/embed/lAxv2rvFhdg" title="Let's Talk Water podcast with Aadya Kanchan" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
 <p class="caption">The South First, hosted by Nolan Pinto, 8 June 2025. <a href="https://thesouthfirst.com/karnataka/lets-talk-water-16-year-old-innovator-aadya-kanchan-talks-urgency-action-her-solution/" target="_blank" rel="noopener">Read the article &nearr;</a></p>
-</div>
-<div class="cell">
-<h4>TinkerChamp, Session 22</h4>
-<iframe class="video" src="https://www.youtube.com/embed/9wwuzJZGXzQ" title="TinkerChamp Handhold Me session 22 with Aadya Kanchan" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-<p class="caption">Atal Innovation Mission, NITI Aayog, 4 August 2026.</p>
 </div>
 </div>
 

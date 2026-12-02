@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AquaFlux &mdash; Aadya Kanchan</title>
-<link rel="stylesheet" href="paper.css?v=20261022i">
+<link rel="stylesheet" href="paper.css?v=20261202b">
 </head>
 <body>
 <div class="content">
@@ -19,6 +19,7 @@
 <a href="niri.html">NIRI</a>
 <a href="aquaflux.html" class="here">AquaFlux</a>
 <a href="arogya.html">Arogya Dx</a>
+<a href="rerowa.html">ReRoWa</a>
 <a href="gis.html">GIS Groundwater</a>
 </div>
 
@@ -26,10 +27,13 @@
 
 <div class="side">
 <div class="words">
-<p>On a bus ride home, I watched a rainwater pool around a drain, unable to reach the outlet sitting directly beneath it. The water had somewhere to go, so why couldn&rsquo;t it get there? Urban waterlogging is rampant, and as extreme rainfall and rapid urbanization intensify, surface drainage inlets can&rsquo;t capture water fast enough. Large volumes and high-intensity rainfall either skim past current inlets or cause backflow due to high pressure. The consequences are vast, from flooded roads, electrocution risks, delayed emergency services, and billions spent in annual losses, all traced back to an inefficient surface drainage inlet.</p>
+<p>On a bus ride home, I watched a rainwater pool around a drain, unable to reach the outlet sitting directly beneath it. The water had somewhere to go, so why couldn&rsquo;t it get there? Urban waterlogging is rampant, and as extreme rainfall and rapid urbanization intensify, surface drainage inlets can&rsquo;t capture water fast enough. Large volumes and high-intensity rainfall either skim past current inlets or cause backflow due to high pressure. The consequences are vast, from flooded roads and electrocution risks to delayed emergency services and billions in annual losses, all traced back to inefficient surface drainage inlets.</p>
+<h4>From ancient drains to vortex flow</h4>
+<p>I drew inspiration from ancient drainage systems like Mohenjo-Daro and Rome&rsquo;s Cloaca Maxima, which used carefully designed slopes, gradients, and channel geometries to maintain continuous gravity flow. Mohenjo-Daro&rsquo;s graded drains directed wastewater efficiently, while Rome&rsquo;s arched sewer channels and converging gradients facilitated continuous water movement. I was fascinated by how structural geometry could influence drainage efficiency thousands of years ago, and wanted to explore the same relationship through modern fluid mechanics and vortex-based drainage.</p>
 </div>
-<div class="pic">
-<a class="frame" href="aquaflux/waterlogging-collage.jpg"><img src="aquaflux/waterlogging-collage.jpg" alt="Collage of urban waterlogging: a bus throwing up spray on a flooded road, traffic standing in water, a car and scooter in knee-deep water, and a newspaper feature headlined after 10 years, no solution to waterlogging"></a>
+<div class="pic" style="flex-basis:300px">
+<a class="frame" href="aquaflux/news-waterlogging.png"><img src="aquaflux/news-waterlogging.png" alt="Newspaper clipping headlined after 10 years, no solution to waterlogging, with a photograph of a flooded road"></a>
+<p class="caption">Print media coverage of waterlogging.</p>
 </div>
 </div>
 
@@ -52,7 +56,7 @@
 
 <p>4 step methodology</p>
 
-<h3>1. Field Understanding</h3>
+<h3>1. Field Study</h3>
 
 <div class="side">
 <div class="words">
@@ -63,43 +67,106 @@
 <a class="frame photo" href="aquaflux/field-site-road.png"><img src="aquaflux/field-site-road.png" alt="A wet road with standing water at the kerb, vehicles passing"></a>
 </div>
 <div>
-<a class="frame photo" href="aquaflux/field-site-inlet.png"><img src="aquaflux/field-site-inlet.png" alt="Close view of an existing kerb drain inlet with a metal grate set into broken concrete"></a>
+<a class="frame photo" href="aquaflux/field-grate-rachenahalli.png"><img src="aquaflux/field-grate-rachenahalli.png" alt="Close view of a grate drainage inlet set into broken concrete at the kerb"></a>
+<p class="caption">Grate drainage inlet at the field study site, Rachenahalli.</p>
 </div>
+</div>
+</div>
+
+<h4>Field conditions</h4>
+
+<div class="boxes">
+<div class="box">
+<h5>Key dimensions</h5>
+<ul>
+<li>Dimension of grate inlet: 0.4 m &times; 0.6 m</li>
+<li>Road gradient: low (flat road)</li>
+<li>Distance between 2 drains: 50 m</li>
+<li>Width of road: 4 m</li>
+<li>Less than moderate turbidity</li>
+</ul>
+</div>
+<div class="box">
+<h5>Design conditions</h5>
+<ul>
+<li>Catchment area = <strong>200 m&sup2;</strong></li>
+<li>Rainfall intensity = <strong>150 mm/hr</strong></li>
+<li>Runoff coefficient = <strong>0.9</strong></li>
+<li>Rain discharge: <em>Q</em> = 7.5 L/s</li>
+<li>Flood head = <strong>0.6 m</strong></li>
+</ul>
+</div>
+<div class="box">
+<h5>Benchmark target</h5>
+<ul>
+<li>Accumulation gap of the current system under 150 mm/hr at 0.6 m flood height = 11 L/s</li>
+<li>Requirement to increase the drainage efficiency by a minimum of 15%</li>
+<li>Minimum inlet discharge rate = 7.5 L/s</li>
+</ul>
 </div>
 </div>
 
 <h3>2. Design Optimisation</h3>
 
-<p>Using ANSYS simulations and mathematical modelling, I optimized the device by comparing 30+ geometries:</p>
+<p>It was an interesting process to balance the different variables involved in optimization, from dimensions and diameter ratios to vane angles. The devil was in the details: a one-millimeter change in dimensions or a five-degree shift in vane angle could alter the results.</p>
 
-<ul>
-<li>Selecting a cylindro-conical base geometry after comparing multiple shapes</li>
-<li>Optimizing vane angles between 20&deg; and 65&deg;</li>
-<li>Enhancing performance through groove layering and parallel set up</li>
-</ul>
+<h4>a) Base geometry</h4>
 
-<h4>a) Vane angle study</h4>
+<p>I began by exploring different base geometries, testing cuboidal, triangular, cylindrical, and conical shapes. Eventually, I settled on a cylindro-conical geometry with a tapering end, which allowed for more stable vortex formation.</p>
 
-<div class="row row-2">
-<div class="cell" style="flex-grow:3.046"><a class="tile" href="aquaflux/ansys-layered-a.png"><img src="aquaflux/ansys-layered-a.png" alt="ANSYS streamline render of a layered groove geometry"></a></div>
-<div class="cell" style="flex-grow:3.069"><a class="tile" href="aquaflux/ansys-layered-b.png"><img src="aquaflux/ansys-layered-b.png" alt="ANSYS streamline render of a second layered groove geometry"></a></div>
+<h4>b) Vane angle</h4>
+
+<p>Tested vane angles between 20&deg; and 65&deg; to understand their effect on vortex formation. Shallower angles produced weaker rotational flow, while steeper angles initially intensified the swirl but eventually destabilized the vortex and increased turbulence and energy losses. An optimum vane angle was found that maintained a stable vortex.</p>
+
+<table class="data">
+<tr><th>Angle (&deg;)</th><th><em>V</em><sub>i</sub> (m/s)</th><th><em>V</em><sub>o</sub> (m/s)</th><th><em>Re</em></th><th><em>Fr</em></th><th>Pressure gradient (Pa/m)</th></tr>
+<tr><td>30&deg;</td><td>1.18</td><td>2.73</td><td>172k</td><td>1.12</td><td>3026.3</td></tr>
+<tr><td>35&deg;</td><td>1.18</td><td>2.88</td><td>181k</td><td>1.18</td><td>3447.2</td></tr>
+<tr><td>40&deg;</td><td>1.18</td><td>2.8</td><td>176k</td><td>1.15</td><td>3220.4</td></tr>
+<tr><td>45&deg;</td><td>1.18</td><td>2.65</td><td>167k</td><td>1.09</td><td>2811.3</td></tr>
+<tr><td>50&deg;</td><td>1.18</td><td>2.42</td><td>152k</td><td>1</td><td>2230</td></tr>
+<tr><td>55&deg;</td><td>1.18</td><td>2.15</td><td>135k</td><td>0.88</td><td>1617.7</td></tr>
+<tr><td>60&deg;</td><td>1.18</td><td>1.85</td><td>116k</td><td>0.76</td><td>1011.3</td></tr>
+</table>
+<p class="caption">Hydraulic analysis of the vane angles for the device, cylindro-conical shape. Table created by the finalist using Canva.</p>
+
+<h4>Simulation study</h4>
+
+<div class="boxes">
+<div class="box">
+<h5>1) Primary geometry</h5>
+<p>Conduct ANSYS simulation on multiple shapes to get the primary optimal geometry.</p>
+<div class="shots">
+<a href="aquaflux/sim-geom-cuboidal.png"><img src="aquaflux/sim-geom-cuboidal.png" alt="ANSYS streamlines through a cuboidal geometry, the flow spreading without forming a tight core"></a>
+<p class="caption">Cuboidal geometry</p>
+<a href="aquaflux/sim-geom-triangular.png"><img src="aquaflux/sim-geom-triangular.png" alt="ANSYS streamlines through a triangular geometry"></a>
+<p class="caption">Triangular geometry</p>
+<a href="aquaflux/sim-geom-cylindroconical.png"><img src="aquaflux/sim-geom-cylindroconical.png" alt="ANSYS streamlines through the cylindro-conical geometry, winding into a tight vortex at the tapering outlet"></a>
+<p class="caption">Cylindro-conical geometry</p>
 </div>
-
-<div class="row row-2">
-<div class="cell" style="flex-grow:3.022"><a class="tile" href="aquaflux/ansys-layered-c.png"><img src="aquaflux/ansys-layered-c.png" alt="ANSYS streamline render of a third layered geometry"></a></div>
-<div class="cell" style="flex-grow:2.944"><a class="tile" href="aquaflux/ansys-single-cone.png"><img src="aquaflux/ansys-single-cone.png" alt="ANSYS streamline render of a single cone with the inlet pipe entering from the side"></a></div>
 </div>
-
-<h4>b) Shape study</h4>
-
-<div class="row row-2">
-<div class="cell" style="flex-grow:1.18"><a class="tile" href="aquaflux/ansys-velocity-topview.png"><img src="aquaflux/ansys-velocity-topview.png" alt="Top view velocity contour of the vortex device, red at the centre fading to blue at the walls"></a></div>
-<div class="cell" style="flex-grow:1.739"><a class="tile" href="aquaflux/ansys-vortex-core.png"><img src="aquaflux/ansys-vortex-core.png" alt="ANSYS streamline render showing a tight vortex forming in a cone below a horizontal inlet pipe"></a></div>
+<div class="box">
+<h5>2) Vane angle</h5>
+<p>Conduct ANSYS simulation on vane angles from 20&ndash;65 degrees to find the optimum vane angle.</p>
+<div class="shots">
+<a href="aquaflux/sim-vane-25.png"><img src="aquaflux/sim-vane-25.png" alt="ANSYS streamlines at a 25 degree vane angle"></a>
+<p class="caption">Vane angle 25 degrees</p>
+<a href="aquaflux/sim-vane-35.png"><img src="aquaflux/sim-vane-35.png" alt="ANSYS streamlines at a 35 degree vane angle"></a>
+<p class="caption">Vane angle 35 degrees</p>
+<a href="aquaflux/sim-vane-60.png"><img src="aquaflux/sim-vane-60.png" alt="ANSYS streamlines at a 60 degree vane angle"></a>
+<p class="caption">Vane angle 60 degrees</p>
 </div>
-
-<div class="row row-2">
-<div class="cell" style="flex-grow:2.174"><a class="tile" href="aquaflux/ansys-two-cones.png"><img src="aquaflux/ansys-two-cones.png" alt="ANSYS streamline render comparing two cone geometries side by side"></a></div>
-<div class="cell" style="flex-grow:2.947"><a class="tile" href="aquaflux/ansys-parallel.png"><img src="aquaflux/ansys-parallel.png" alt="ANSYS streamline render of the parallel arrangement, with flow splitting between two cones"></a></div>
+</div>
+<div class="box">
+<h5>3) Design iterations</h5>
+<p>Based on primary geometry and vane angle, design iterations were made. 2 grooves designs, parallel / series set-up, double vortex.</p>
+<div class="shots">
+<a href="aquaflux/sim-layered-vortex.png"><img src="aquaflux/sim-layered-vortex.png" alt="ANSYS streamlines through the layered vortex design, the flow wrapping into stacked grooves"></a>
+<p class="caption">Layered vortex design</p>
+<a href="aquaflux/sim-parallel-vortex.png"><img src="aquaflux/sim-parallel-vortex.png" alt="ANSYS streamlines through the parallel vortex set-up, with flow splitting into two cones side by side"></a>
+<p class="caption">Parallel vortex set-up</p>
+</div>
+</div>
 </div>
 
 <h4>Lab records / Calculations</h4>
@@ -132,23 +199,15 @@
 
 <p>To further understand the hydraulic behaviour of the devices using mathematical relations, and to verify the simulations done across shapes, vane angles and design iterations.</p>
 
+<p>The Reynolds number confirmed that inertial forces dominated, indicating fast-moving flow. The Froude number was above one, confirming supercritical flow, where water would rush through rather than back up and pool. The pressure gradient revealed a drop across the insert, creating a natural suction effect that drew water in.</p>
+
+<p>The cylindro-conical geometry let me further optimize the flow by adjusting the vane angle and reducing the radius toward the outlet. Since velocity is inversely proportional to the radius, this increased outlet velocity. I also had to balance the dimensional ratios, ensuring the outlet orifice was smaller than the inlet to facilitate faster discharge without compromising hydraulic stability. Piece by piece, the mathematical analysis helped me establish that the design was hydraulically stable and could drain water more efficiently.</p>
+
 <div class="boxes">
-<div class="box">
-<h5>Design conditions</h5>
-<ul>
-<li>Catchment area = <strong>200 m&sup2;</strong></li>
-<li>Rainfall intensity = <strong>150 mm/hr</strong></li>
-<li>Runoff coefficient = <strong>0.9</strong></li>
-<li>Rain discharge: <em>Q</em> = 7.5 L/s</li>
-<li>Flood head = <strong>0.6 m</strong></li>
-<li>Ideal outlet velocity: <em>V</em><sub>ideal</sub> = 3.43 m/s</li>
-</ul>
-</div>
 <div class="box">
 <h5>Evaluation parameters</h5>
 <p><strong>Flow:</strong> <em>V</em><sub>i</sub>, <em>V</em><sub>o</sub>, <em>Q</em></p>
 <p><strong>Hydraulic:</strong> Reynolds number <em>Re</em>, Froude number <em>Fr</em>, pressure gradient d<em>P</em>/d<em>z</em></p>
-<p><strong>Vortex:</strong> swirl number <em>S</em></p>
 </div>
 <div class="box">
 <h5>Formula</h5>
@@ -157,20 +216,27 @@
 <p class="eq"><em>h</em><sub>L</sub> = <em>K</em> &middot; <em>V</em>&sup2; / 2<em>g</em></p>
 <p class="eq"><em>Fr</em> = <em>V</em> / &radic;<span class="rad"><em>gD</em></span></p>
 <p class="eq"><em>Re</em> = <em>&rho;VD</em> / <em>&mu;</em></p>
-<p class="eq"><em>S</em> = <em>V</em><sub>&theta;</sub> / <em>V</em></p>
+</div>
+<div class="box">
+<h5>Where</h5>
+<p><em>Q</em> = discharge rate<br>
+<em>C</em> = run-off coefficient<br>
+<em>I</em> = rainfall intensity<br>
+<em>A</em> = catchment area</p>
 </div>
 </div>
 
 <p><strong>Dimensioning.</strong> Outlet diameter 6.3 cm &middot; chamber diameter 14 cm &middot; chamber height 14 cm &middot; inlet diameter 9 cm.</p>
 
+<p><strong>Ratio of dimensions for vortex formation.</strong> <span class="eq"><em>D</em><sub>o</sub> / <em>D</em><sub>c</sub> = 0.4&ndash;0.5</span> &middot; <span class="eq"><em>H</em> / <em>D</em><sub>c</sub> = 0.8&ndash;1.2</span> &middot; <span class="eq"><em>D</em><sub>i</sub> / <em>D</em><sub>c</sub> = 0.3&ndash;0.5</span></p>
+
 <h3>3. Prototyping &amp; Testing</h3>
 
-<p>The optimized designs were 3D-printed and tested under varying rainfall intensities and turbidity levels. The results showed a 22% to 89% increase in discharge rate, exceeding the 15% efficiency benchmark required.</p>
+<p>The optimized designs were 3D-printed and tested under varying rainfall intensities and turbidity levels. The results showed a 22% to 89% increase in discharge rate, exceeding the required 15% efficiency benchmark.</p>
 
 <div class="row-full">
 <a href="aquaflux/experiment-circuit.png" style="display:block;max-width:460px"><img src="aquaflux/experiment-circuit.png" alt="Circuit for the test rig: two water flow sensors, an ESP32-WROOM-32, LED indicators, transistor drivers and an SD card module" class="scanbig"></a>
 </div>
-<!-- CHECK: the reference sentence ends "benchmark required for" - the rest of it is missing. -->
 
 <div class="row row-2">
 <a class="tile" style="flex-grow:0.562" href="videos/aquaflux-vortex-test.mp4"><video controls preload="metadata"><source src="videos/aquaflux-vortex-test.mp4" type="video/mp4">Your browser does not support this video.</video></a>
@@ -190,10 +256,20 @@
 <div class="cell" style="flex-grow:1.965"><a class="tile" href="aquaflux/govt-meeting.jpg"><img src="aquaflux/govt-meeting.jpg" alt="Presenting the device across a table to the Joint Commissioner and a colleague"></a>
 <p class="caption">Presentation to the Joint Commissioner, Bengaluru North City Corporation.</p></div>
 </div>
+<!-- WAITING ON AADYA: she mentioned two new pictures for this section on the call, but the Google Doc leaves it "as is from the previous GitHub" and gives no images. Ask her which two. -->
 
 <h3>5. Surface drainage algorithm</h3>
 
-<p>Using the study&rsquo;s data, I built an algorithm that recommends the optimal insert configuration for any road condition entered, so AquaFlux can adapt to cities worldwide: <a href="https://www.aquafluxvortex.com/">https://www.aquafluxvortex.com/</a></p>
+<div class="side">
+<div class="words">
+<p>I subsequently fine-tuned my mathematical model and incorporated the experimental data into a design algorithm that recommends the optimal insert dimensions and geometry for any given set of road conditions, so AquaFlux can adapt to cities worldwide.</p>
+<p><a href="https://www.aquafluxvortex.com/">https://www.aquafluxvortex.com/ &nearr;</a></p>
+</div>
+<div class="pic">
+<a class="frame" href="https://www.aquafluxvortex.com/"><img src="aquaflux/calculator-input-panel.png" alt="The AquaFluxVortex calculator input panel: fields for rainfall intensity, distance between drains, width of road, road gradient, turbidity level and typical flood height, above a run calculation button"></a>
+<p class="caption">Input parameters on the AquaFluxVortex calculator.</p>
+</div>
+</div>
 
 <h2>Impact</h2>
 
