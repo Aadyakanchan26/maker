@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AquaFlux &mdash; Aadya Kanchan</title>
-<link rel="stylesheet" href="paper.css?v=20261203b">
+<link rel="stylesheet" href="paper.css?v=20261203c">
 </head>
 <body>
 <div class="content">
@@ -114,18 +114,23 @@
 
 <p>I began by exploring different base geometries, testing cuboidal, triangular, cylindrical, and conical shapes. Eventually, I settled on a cylindro-conical geometry with a tapering end, which allowed for more stable vortex formation.</p>
 
-<div class="row row-3" style="max-width:620px">
-<div class="cell"><a class="tile" href="aquaflux/geom-cubical.png"><img src="aquaflux/geom-cubical.png" alt="Simulated vortex inside a cubical chamber, the core breaking up against the flat walls"></a>
-<p class="caption">Cubical</p></div>
-<div class="cell"><a class="tile" href="aquaflux/geom-triangular.png"><img src="aquaflux/geom-triangular.png" alt="Simulated vortex inside a triangular chamber, the swirl pulled out of shape by the corners"></a>
-<p class="caption">Triangular</p></div>
-<div class="cell"><a class="tile" href="aquaflux/geom-conical.png"><img src="aquaflux/geom-conical.png" alt="Simulated vortex inside a conical chamber, winding down to a narrow core at the outlet"></a>
-<p class="caption">Conical</p></div>
+<div class="boxes geom">
+<div class="box" style="flex-grow:2">
+<h5>Sharp-edged geometries</h5>
+<div class="tiles">
+<figure><a href="aquaflux/geom-cubical.png"><img src="aquaflux/geom-cubical.png" alt="Simulated vortex inside a cubical chamber: the core spreads wide and breaks up against the flat walls"></a><figcaption>Cubical</figcaption></figure>
+<figure><a href="aquaflux/geom-triangular.png"><img src="aquaflux/geom-triangular.png" alt="Simulated vortex inside a triangular chamber: the swirl is pulled out of shape by the corners"></a><figcaption>Triangular</figcaption></figure>
 </div>
-
-<p>Sharp-edged geometries, cubical and triangular, disrupt tangential momentum. That causes flow separation, secondary vortices and high turbulence losses, all of which weaken coherent vortex formation and reduce discharge efficiency.</p>
-
-<p>Smooth axisymmetric shapes, such as the conical, promote vortex initiation but still suffer from angular momentum decay, caused by wall friction and a lack of guided swirl, which limits sustained high-velocity core formation.</p>
+<p>Cubical and triangular shapes disrupt tangential momentum, which causes flow separation, secondary vortices and high turbulence losses. Together these weaken coherent vortex formation and reduce discharge efficiency.</p>
+</div>
+<div class="box" style="flex-grow:1">
+<h5>Smooth axisymmetric shapes</h5>
+<div class="tiles">
+<figure><a href="aquaflux/geom-conical.png"><img src="aquaflux/geom-conical.png" alt="Simulated vortex inside a conical chamber: the flow winds down to a single narrow core at the outlet"></a><figcaption>Conical</figcaption></figure>
+</div>
+<p>Conical shapes promote vortex initiation, but still suffer from angular momentum decay caused by wall friction and a lack of guided swirl, which limits sustained high-velocity core formation.</p>
+</div>
+</div>
 
 <h4>b) Vane angle</h4>
 

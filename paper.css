@@ -220,6 +220,16 @@ table.data th:first-child, table.data td:first-child { text-align: left; }
 .box .shots .caption { margin: 3px 0 11px; font-style: normal; }
 .box .shots .caption:last-child { margin-bottom: 0; }
 
+
+/* The geometry comparison, rebuilt from her slide: the sharp-edged shapes in
+   one panel and the smooth one in another, every render on an identical tile
+   so the labels sit on a line. */
+.geom .tiles { display: flex; justify-content: center; gap: 16px; margin: 0.7em 0 0.9em; }
+.geom figure { margin: 0; flex: 0 1 230px; min-width: 0; }
+.geom figure img { display: block; width: 100%; height: auto; }
+.geom figcaption { margin: 5px 0 0; font-size: 0.82em; font-style: italic; text-align: center; }
+.geom .box p:last-child { margin-bottom: 0; }
+
 @media (max-width: 760px) {
   table.data { font-size: 0.85em; }
   table.data th, table.data td { padding: 4px 5px; }
