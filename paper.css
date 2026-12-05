@@ -181,16 +181,15 @@ img.scanbig { display: block; width: 100%; height: auto; margin: 0; }
 .iter .n { display: block; font-size: 0.78em; letter-spacing: 0.1em; color: #666; }
 .iter h5 { margin: 0.1em 0 0.6em; font-size: 1em; }
 .iter .shot, .iter .wire { display: block; margin: 0 0 8px; }
-.iter .shot img { display: block; width: 100%; height: 132px; object-fit: cover; }
-/* a render rather than a photograph shows whole, not cropped to the box */
-.iter .shot.fit img { object-fit: contain; }
-.iter .wire img { display: block; width: 100%; height: 118px; object-fit: contain; }
+/* nothing in these cards is cropped: every picture shows whole */
+.iter .shot img { display: block; width: 100%; height: 158px; object-fit: contain; }
+.iter .wire img { display: block; width: 100%; height: 150px; object-fit: contain; }
 .iter .tag { margin: 0.2em 0 0.5em; font-size: 0.78em; letter-spacing: 0.06em; text-transform: uppercase; color: #666; }
 .iter p { margin: 0; font-size: 0.9em; }
 /* space held for a photograph Aadya is still to send */
 .iter .hold { display: flex; align-items: center; justify-content: center; text-align: center; border: 1px dashed #c4bfae; color: #8a8372; font-size: 0.8em; font-style: italic; padding: 6px; }
-.iter .shot.hold { height: 132px; }
-.iter .wire.hold { height: 118px; }
+.iter .shot.hold { height: 158px; }
+.iter .wire.hold { height: 150px; }
 
 
 /* A small table of measurements, ruled like the rest of the page. */
