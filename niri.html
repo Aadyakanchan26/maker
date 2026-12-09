@@ -44,9 +44,16 @@
 
 <h2>System Overview</h2>
 
+<div class="side">
+<div class="words">
 <p>NIRI is a patented, IoT-enabled mechatronic system that cuts water waste through intelligent flow regulation, real-time leak blocking, and behavior-driven nudges. It&rsquo;s a plug-in module that retrofits onto any existing tap or pipeline. Inside, a gear system drives a ball valve, rotating it to precise angles for flow control. Refined over six iterations across three years, it offers five modes tuned to reduce consumption at high-use points.</p>
 
 <p>Its key novelty lies in an automatic leak-blocking mechanism. By monitoring flow rate and duration, NIRI detects small leaks caused by faulty faucets or worn pipes. NIRI detects abnormal flow, from minute leaks to large uncontrolled bursts, and immediately blocks it to avoid wastage until repairs are done. It pairs with an AI water assistant that tracks and analyzes consumption and automatically sets the right mode, so conservation runs in the background without the user having to think about it, and keeps alerting the user. With 5 flexible modes, water conservation becomes more convenient and becomes a daily habit.</p>
+</div>
+<div class="pic">
+<a class="frame photo" href="niri/system-rig.png"><img src="niri/system-rig.png" alt="The assembled unit running on a test rig: keypad and a lit display reading a flow rate of 95 litres an hour, a solenoid valve above, and water running from the outlet into a tub under a green light"></a>
+</div>
+</div>
 
 <h3>The five modes</h3>
 
@@ -130,7 +137,7 @@ AI tool: NIRI Assist AI</p>
 <div class="iter">
 <span class="n">01</span>
 <h5>Proof of concept</h5>
-<a class="shot" href="niri/iter-01-device.png"><img src="niri/iter-01-device.png" alt="Arduino and breadboard wired to a buzzer and a blue LCD showing a reading"></a>
+<a class="shot" href="niri/iter-01-device.png"><img src="niri/iter-01-device.png" alt="Arduino on a breadboard wired to a buzzer and a lit blue display reading NIRI know water"></a>
 <a class="wire" href="niri/iter-01-circuit.png"><img src="niri/iter-01-circuit.png" alt="Circuit for iteration one: Arduino UNO, breadboard, LCD, flow meter and pump motor"></a>
 <p class="tag">Normal + Alert mode</p>
 <p>Started with an Arduino UNO on a breadboard running off a 9V battery, with a flow meter, pump motor, LCD and buzzer. Readings varied constantly due to weak power and signal noise.</p>
@@ -139,7 +146,7 @@ AI tool: NIRI Assist AI</p>
 <div class="iter">
 <span class="n">02</span>
 <h5>Stable power &amp; control</h5>
-<a class="shot" href="niri/iter-02-device.png"><img src="niri/iter-02-device.png" alt="The build on a tray with a blue lithium cell, relay modules and a lit green indicator"></a>
+<a class="shot" href="niri/iter-02-device.png"><img src="niri/iter-02-device.png" alt="The build laid out on a plastic tray: a blue lithium cell, relay modules, a lit display and a solenoid valve"></a>
 <a class="wire" href="niri/iter-02-circuit.png"><img src="niri/iter-02-circuit.png" alt="Circuit for iteration two: Arduino UNO, LCD, sensor and flow meter"></a>
 <p class="tag">+ Regulate &middot; Eco</p>
 <p>Swapped in a 12V DC motor for steady flow and rewrote the keypad code to accept decimal limits. Recalibrated the flow sensor from k = 7 to 7.5, then used a potentiometer to test Regulate and Eco modes for manual regulation.</p>
@@ -156,7 +163,7 @@ AI tool: NIRI Assist AI</p>
 <div class="iter">
 <span class="n">04</span>
 <h5>IoT-ready device</h5>
-<a class="shot" href="niri/iter-04-device.png"><img src="niri/iter-04-device.png" alt="The NIRI-branded white unit with an orange 3D-printed gear housing and a flow meter on the pipe"></a>
+<a class="shot" href="niri/iter-04-device.png"><img src="niri/iter-04-device.png" alt="The NIRI-branded white unit with its orange 3D-printed gear housing, flow meter and outlet hose"></a>
 <a class="wire" href="niri/iter-04-circuit.png"><img src="niri/iter-04-circuit.png" alt="Circuit for iteration four: keypad and ESP32 driving a servo, with the turbine flow meter"></a>
 <p class="tag">All 5 modes &middot; Wi-Fi</p>
 <p>Moved to an ESP32 with a Li-ion cell, TP4056 BMS and MT3608 booster in a 3D-printed case. An MG995 servo turns the ball valve through a self-designed 3D-printed gear unit, with set angles for each mode. Tested the device with impurities in the water and at varying temperatures.</p>
