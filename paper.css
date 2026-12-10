@@ -230,6 +230,19 @@ table.data + .caption { max-width: none; }
    Nothing that starts the column needs that margin. */
 .side .words > :first-child { margin-top: 0; padding-top: 0; }
 
+
+/* A few opening lines of the real firmware, so the page shows the code
+   and not only a link to it. */
+.src { margin: 0.8em 0 1.2em; }
+.src .fname { margin: 0 0 6px; font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.78em; letter-spacing: 0.02em; color: #666;
+  /* a long file name must wrap rather than widen the page on a phone */
+  overflow-wrap: anywhere; word-break: break-word; }
+pre.code { margin: 0; max-width: 100%; padding: 12px 14px; background: #fff; border: 1px solid #ddd9cc;
+  font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.78em; line-height: 1.55;
+  overflow-x: auto; white-space: pre; color: #1a1a1a; }
+.src .more { margin: 8px 0 0; font-size: 0.88em; }
+
 @media (max-width: 760px) {
   table.data { font-size: 0.85em; }
   table.data th, table.data td { padding: 4px 5px; }
@@ -239,6 +252,7 @@ table.data + .caption { max-width: none; }
   .cmap .box { margin-bottom: 14px; }
   .cmap .box::after, .cmap .box::before { display: none; }
   .iters { grid-template-columns: 1fr; }
+  pre.code { font-size: 0.7em; padding: 10px 11px; }
   body { padding: 16px 22px 48px; }
   .header { display: block; }
   .header h1 { font-size: 1.6em; margin-bottom: 0.2em; }

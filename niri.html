@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NIRI &mdash; Aadya Kanchan</title>
-<link rel="stylesheet" href="paper.css?v=20261210b">
+<link rel="stylesheet" href="paper.css?v=20261210d">
 </head>
 <body>
 <div class="content">
@@ -299,10 +299,25 @@ International Journal of High School Research, 2026, Vol. 8 Issue 12, p. 70&ndas
 <p><a href="https://doi.org/10.36838/IJHSR812.70" target="_blank" rel="noopener">You can read the full paper here &nearr;</a></p>
 <h3>Code</h3>
 <p>The device firmware, written for the ESP32.</p>
-<ul>
-<li><a href="https://github.com/Aadyakanchan26/maker/blob/main/niri/code/IOT3_display2.ino" target="_blank" rel="noopener">IOT3_display2.ino</a> &mdash; water flow monitoring and conservation, with the keypad, servo valve, display and Arduino IoT Cloud connection &nearr;</li>
-<li><a href="https://github.com/Aadyakanchan26/maker/blob/main/niri/code/thingProperties.h" target="_blank" rel="noopener">thingProperties.h</a> &mdash; the cloud variable definitions &nearr;</li>
-</ul>
+
+<div class="src">
+<p class="fname">IOT3_display2.ino &middot; 467 lines</p>
+<pre class="code">// Water Flow Monitoring and Conservation Device - ESP32 with Arduino IoT Cloud
+#undef CLOSED
+#include &lt;Wire.h&gt;
+#include &lt;EEPROM.h&gt;
+#include &lt;ESP32Servo.h&gt;
+#include &lt;Keypad.h&gt;
+#include &lt;Adafruit_GFX.h&gt;
+#include &lt;Adafruit_SH110X.h&gt;  // Replaced OLED library
+#include &lt;WiFi.h&gt;
+#include &lt;ArduinoIoTCloud.h&gt;
+#include &lt;Arduino_ConnectionHandler.h&gt;
+
+// -------- Arduino IoT Cloud Libraries --------
+#include &quot;thingProperties.h&quot;</pre>
+<p class="more"><a href="https://github.com/Aadyakanchan26/maker/blob/main/niri/code/IOT3_display2.ino" target="_blank" rel="noopener">Read the whole file &nearr;</a> &middot; <a href="https://github.com/Aadyakanchan26/maker/blob/main/niri/code/thingProperties.h" target="_blank" rel="noopener">thingProperties.h, the cloud variable definitions &nearr;</a></p>
+</div>
 
 <p><a href="index.html">&larr; Back to all projects</a></p>
 

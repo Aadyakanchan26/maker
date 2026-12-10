@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arogya Dx &mdash; Aadya Kanchan</title>
-<link rel="stylesheet" href="paper.css?v=20261210b">
+<link rel="stylesheet" href="paper.css?v=20261210d">
 </head>
 <body>
 <div class="content">
@@ -154,10 +154,25 @@ Published in IEEE Xplore (Scopus indexed).</p>
 <p><a href="https://budding-innovator.vercel.app/docs/ieee-icetems-microfluidic-hyperlipidemia.pdf" target="_blank" rel="noopener">You can read the full paper here &nearr;</a></p>
 
 <h3>Code</h3>
-<p>The device firmware, written for the ESP32.</p>
-<ul>
-<li><a href="%s/arogya/code/Aadya_Kanchan_Centrifuge_IRIS_National_Final.ino" target="_blank" rel="noopener">Aadya_Kanchan_Centrifuge_IRIS_National_Final.ino</a> &mdash; drives the centrifuge relay, the TCS34725 colour sensor and the AS7265X spectral triad, and prints readings to the OLED &nearr;</li>
-</ul>
+<p>The device firmware, written for the ESP32. It drives the centrifuge relay, the TCS34725 colour sensor and the AS7265X spectral triad, and prints readings to the OLED.</p>
+
+<div class="src">
+<p class="fname">Aadya_Kanchan_Centrifuge_IRIS_National_Final.ino &middot; 168 lines</p>
+<pre class="code">#include &lt;Wire.h&gt;
+#include &lt;Adafruit_GFX.h&gt;
+#include &lt;Adafruit_SSD1306.h&gt;
+#include &lt;Adafruit_TCS34725.h&gt;
+#include &lt;SparkFun_AS7265X.h&gt;
+
+// ================= PINS =================
+#define I2C_SDA 21
+#define I2C_SCL 22
+#define BUTTON_ON 32
+#define BUTTON_OFF 33
+#define RELAY_PIN 25
+// =======================================</pre>
+<p class="more"><a href="https://github.com/Aadyakanchan26/maker/blob/main/arogya/code/Aadya_Kanchan_Centrifuge_IRIS_National_Final.ino" target="_blank" rel="noopener">Read the whole file &nearr;</a></p>
+</div>
 
 <p><a href="index.html">&larr; Back to all projects</a></p>
 
