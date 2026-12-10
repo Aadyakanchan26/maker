@@ -1,18 +1,3 @@
-.DS_Store
-.source-materials/
-.vercel
-
-# working notes and backups - not for the client's public repository
-.local-before-sync/
-CALL-TRANSCRIPT-*.txt
-CLIENT-CHANGES.md
-OPEN-QUESTIONS.md
-*.orig
-*.bak
-*.prelevel
-FEEDBACK-*.md
-
-_incoming/
-
-# local preview config
-.claude/
+# Never publish credentials: this file carries the Wi-Fi password and the
+# Arduino IoT Cloud secret device keys.
+thingProperties.h

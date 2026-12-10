@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NIRI &mdash; Aadya Kanchan</title>
-<link rel="stylesheet" href="paper.css?v=20261210d">
+<link rel="stylesheet" href="paper.css?v=20261210e">
 </head>
 <body>
 <div class="content">
@@ -298,7 +298,7 @@ AI tool: NIRI Assist AI</p>
 International Journal of High School Research, 2026, Vol. 8 Issue 12, p. 70&ndash;80.</p>
 <p><a href="https://doi.org/10.36838/IJHSR812.70" target="_blank" rel="noopener">You can read the full paper here &nearr;</a></p>
 <h3>Code</h3>
-<p>The device firmware, written for the ESP32.</p>
+<p>The device firmware, written for the ESP32. Scroll the panel to read it.</p>
 
 <div class="src">
 <p class="fname">IOT3_display2.ino &middot; 467 lines</p>
@@ -315,8 +315,461 @@ International Journal of High School Research, 2026, Vol. 8 Issue 12, p. 70&ndas
 #include &lt;Arduino_ConnectionHandler.h&gt;
 
 // -------- Arduino IoT Cloud Libraries --------
-#include &quot;thingProperties.h&quot;</pre>
-<p class="more"><a href="https://github.com/Aadyakanchan26/maker/blob/main/niri/code/IOT3_display2.ino" target="_blank" rel="noopener">Read the whole file &nearr;</a> &middot; <a href="https://github.com/Aadyakanchan26/maker/blob/main/niri/code/thingProperties.h" target="_blank" rel="noopener">thingProperties.h, the cloud variable definitions &nearr;</a></p>
+#include &quot;thingProperties.h&quot;
+
+// OLED setup
+#define SCREEN_WIDTH 128
+#define SCREEN_HEIGHT 64
+#define OLED_RESET -1
+Adafruit_SH1106G display(SCREEN_WIDTH, SCREEN_HEIGHT, &amp;Wire, OLED_RESET);
+
+// Flow and Valve setup
+#define FLOW_SENSOR_PIN 26
+#define SERVO_PIN 13
+#define BUZZER_PIN 27
+#define EEPROM_SIZE 76
+#define VACATION_LIMIT 100
+
+#define BATTERY_PIN 34  // Use the correct ADC pin (GPIO 34 is good for analog input)
+#define LOW_BATTERY_THRESHOLD 3.0  // Volts
+#define ADC_MAX 4095.0
+#define VOLTAGE_DIVIDER_RATIO 2.0  // If used (e.g., 100k-100k divider from battery to GND)
+const unsigned long batteryCheckInterval = 10000;
+unsigned long lastBatteryCheckTime = 0;
+
+Servo myServo;
+
+// Keypad setup
+const byte ROWS = 4;
+const byte COLS = 4;
+char keys[ROWS][COLS] = {
+  {&#x27;1&#x27;,&#x27;2&#x27;,&#x27;3&#x27;,&#x27;A&#x27;},
+  {&#x27;4&#x27;,&#x27;5&#x27;,&#x27;6&#x27;,&#x27;B&#x27;},
+  {&#x27;7&#x27;,&#x27;8&#x27;,&#x27;9&#x27;,&#x27;C&#x27;},
+  {&#x27;*&#x27;,&#x27;0&#x27;,&#x27;#&#x27;,&#x27;D&#x27;}
+};
+byte rowPins[ROWS] = {19, 32, 18, 15};
+byte colPins[COLS] = {14, 17, 16, 12};
+Keypad keypad = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);
+
+// Global variables
+volatile int pulseCount = 0;
+unsigned long lastSaveTime = 0;
+unsigned long lastUpdateTime = 0;
+unsigned long lastZeroFlowTime = 0;
+unsigned long lastDisplayOverrideTime = 0;
+bool displayOverride = false;
+bool modeChangePending = false;
+bool thresholdAlerted = false;
+bool leakMonitorEnabled = false;
+bool leakMonitorEnabled2 = false;
+bool monitoring = false;
+
+unsigned long reducedLeakStartTime = 0;
+bool reducedLeakDetected = false;
+
+float flowRate = 0.0;
+float totalFlow[8] = {0};
+float thresholds[8] = {0};
+int currentMode = 1;
+int valveState = 0;
+//bool leakDetected = false;
+float voltage;
+void IRAM_ATTR pulseCounter() {
+  pulseCount++;
+}
+
+void showStartupMessage() {
+  display.clearDisplay();
+  display.setTextColor(SH110X_WHITE);
+  display.setTextSize(2);
+  display.setCursor(0, 0);
+  display.print(&quot;NIRI&quot;);
+  display.setCursor(0, 20);
+  display.print(&quot;SAVE WATER&quot;);
+  display.display();
+  delay(2000);
+}
+
+void displayStatus() {
+  display.clearDisplay();
+  display.setTextColor(SH110X_WHITE);
+  display.setTextSize(2);
+  display.setCursor(0, 0);
+  display.printf(&quot;%.1fL/m&quot;, flowRate);
+
+  display.setTextSize(1);
+  display.setCursor(0, 30);
+  display.printf(&quot;M1:%.1fL&quot;, totalFlow[1]);
+
+  if (currentMode != 1) {
+    display.setCursor(64, 30);
+    display.printf(&quot;M%d:%.1fL&quot;, currentMode, totalFlow[currentMode]);
+  }
+
+  display.setCursor(0, 43);
+  if (valveState == 2) display.print(&quot;VALVE: CLOSED&quot;);
+  else if (valveState == 1) display.print(&quot;VALVE: PARTIAL&quot;);
+  else display.print(&quot;VALVE: OPEN&quot;);
+
+  display.setCursor(0, 56);
+  //display.print(&quot;Bat:&quot;);
+  display.printf(&quot;Bat:%.1fV&quot;, voltage);
+
+  display.display();
+}
+
+void openValve() {
+  myServo.attach(SERVO_PIN);
+  
+  myServo.write(19);
+  delay(1200);
+  myServo.detach();
+  valveState = 0;
+}
+
+/*void closeValve() {
+  unsigned long time_now = 0;
+  //myServo.attach(SERVO_PIN);
+  time_now = millis();
+  myServo.attach(SERVO_PIN);
+  while(millis() &lt; time_now + 1200)
+  { myServo.write(105);
+    delay(20);}
+  //myServo.write(145);
+  //delay(1200);
+  myServo.detach();
+  valveState = 2;
+}*/
+
+void closeValve() {
+  myServo.attach(SERVO_PIN);
+  myServo.write(125);
+  delay(1200);
+  myServo.detach();
+  valveState = 2;
+}
+
+void partialValve() {
+  myServo.attach(SERVO_PIN);
+  myServo.write(85);
+  delay(1200);
+  myServo.detach();
+
+  valveState = 1;
+}
+
+void buzzAlert() {
+  digitalWrite(BUZZER_PIN, HIGH);
+  delay(2000);
+  digitalWrite(BUZZER_PIN, LOW);
+}
+
+void saveToEEPROM() {
+  for (int i = 1; i &lt;= 7; i++) EEPROM.put((i - 1) * sizeof(float), totalFlow[i]);
+  for (int i = 2; i &lt;= 4; i++) EEPROM.put((7 + i - 2) * sizeof(float), thresholds[i]);
+  EEPROM.commit();
+}
+
+void loadFromEEPROM() {
+  for (int i = 1; i &lt;= 7; i++) {
+    EEPROM.get((i - 1) * sizeof(float), totalFlow[i]);
+    if (isnan(totalFlow[i])) totalFlow[i] = 0.0;
+  }
+  for (int i = 2; i &lt;= 4; i++) {
+    EEPROM.get((7 + i - 2) * sizeof(float), thresholds[i]);
+    if (isnan(thresholds[i])) thresholds[i] = 0.0;
+  }
+}
+
+void showModeChangePrompt() {
+  display.clearDisplay();
+  display.setTextColor(SH110X_WHITE);
+  display.setTextSize(1);
+  display.setCursor(0, 0);
+  display.print(&quot;Enter mode 1-8&quot;);
+  display.setCursor(0, 10);
+  display.print(&quot;or press B to cancel&quot;);
+  display.display();
+}
+
+void setup() {
+  Serial.begin(115200);
+  EEPROM.begin(EEPROM_SIZE);
+  pinMode(FLOW_SENSOR_PIN, INPUT);
+  pinMode(BUZZER_PIN, OUTPUT);
+  attachInterrupt(digitalPinToInterrupt(FLOW_SENSOR_PIN), pulseCounter, RISING);
+  //myServo.setPeriodHertz(23);
+
+  delay(100);
+  if (!display.begin(0x3C, true)) {
+    Serial.println(&quot;SH1106 failed&quot;);
+    while (true);
+  }
+  display.setRotation(0); // Optional
+  readBatteryVoltage();
+  Serial.print(&quot;Startup Battery Voltage: &quot;);
+  Serial.println(voltage);
+
+  if (voltage &lt; LOW_BATTERY_THRESHOLD) {
+  Serial.println(&quot;Battery too low. Entering deep sleep...&quot;);
+  display.clearDisplay();
+  display.display();
+  /*display.setTextColor(SH110X_WHITE);
+  display.setTextSize(2);
+  display.setCursor(0, 0);
+  display.print(&quot;LOW_BAT&quot;);*/
+    //esp_deep_sleep_start();  // Enter deep sleep indefinitely
+  }
+  else
+  showStartupMessage();
+  loadFromEEPROM();
+  openValve();
+  monitoring = true;
+
+  // Initialize Arduino IoT Cloud
+  initProperties();
+  ArduinoCloud.begin(ArduinoIoTPreferredConnection);
+  setDebugMessageLevel(2);
+  ArduinoCloud.printDebugInfo();
+
+
+
+
+}
+
+void loop() {
+  
+  // Non-blocking battery check
+  unsigned long currentMillis2 = millis();
+  if (currentMillis2 - lastBatteryCheckTime &gt;= batteryCheckInterval) {
+    lastBatteryCheckTime = currentMillis2;
+    checkBatteryLevel();
+  }
+  
+  ArduinoCloud.update();
+
+  char key = keypad.getKey();
+  unsigned long currentMillis = millis();
+
+  if (currentMillis - lastSaveTime &gt; 60000) {
+    saveToEEPROM();
+    lastSaveTime = currentMillis;
+  }
+
+  if (currentMillis - lastUpdateTime &gt; 1000) {
+    noInterrupts();
+    int pulses = pulseCount;
+    pulseCount = 0;
+    interrupts();
+
+    flowRate = (pulses / 7.5);
+    if (monitoring) {
+      totalFlow[currentMode] += flowRate / 60.0;
+      totalFlow[1] += flowRate / 60.0;
+    }
+
+    flowRateCloud = flowRate;
+    mode1Flow = totalFlow[1];
+    mode2Flow = totalFlow[2];
+    mode3Flow = totalFlow[3];
+    mode4Flow = totalFlow[4];
+
+    if (!displayOverride || currentMillis - lastDisplayOverrideTime &gt; 3000) {
+      displayOverride = false;
+    }
+    displayStatus();
+    lastUpdateTime = currentMillis;
+  }
+
+  if (key) {
+    static int pendingMode = 0;
+    if (modeChangePending) {
+      if (key == &#x27;B&#x27;) {
+        modeChangePending = false;
+        displayStatus();
+      } else if (key &gt;= &#x27;1&#x27; &amp;&amp; key &lt;= &#x27;9&#x27; &amp;&amp; pendingMode == 0) {
+        pendingMode = key - &#x27;0&#x27;;
+        if (pendingMode &gt;= 2 &amp;&amp; pendingMode &lt;= 4) {
+          thresholds[pendingMode] = getThresholdFromKeypad();
+        }
+        currentMode = pendingMode;
+        pendingMode = 0;
+        monitoring = true;
+        thresholdAlerted = false;
+        modeChangePending = false;
+        displayOverride = true;
+        lastDisplayOverrideTime = millis();
+        saveToEEPROM();
+      }
+    } else {
+      if (key &gt;= &#x27;1&#x27; &amp;&amp; key &lt;= &#x27;9&#x27;) {
+        currentMode = key - &#x27;0&#x27;;
+        displayOverride = true;
+        lastDisplayOverrideTime = millis();
+      } else if (key == &#x27;D&#x27;) {
+        for (int i = 1; i &lt;= 7; i++) totalFlow[i] = 0;
+        saveToEEPROM(); leakDetected = false;
+      } else if (key == &#x27;C&#x27;) {
+        showModeChangePrompt();
+        modeChangePending = true;
+      }
+    }
+  }
+
+  if (monitoring) handleModes();
+  leakMonitorBackground();
+  leakMonitorBackground2();
+}
+
+float getThresholdFromKeypad() {
+  String input = &quot;&quot;;
+  display.clearDisplay();
+  display.setTextColor(SH110X_WHITE);
+  display.setTextSize(1);
+  display.setCursor(0, 0);
+  display.print(&quot;Enter thrsh:&quot;);
+  display.display();
+
+  while (true) {
+    char k = keypad.getKey();
+    if (k) {
+      if (k == &#x27;A&#x27;) break;
+      else if (k == &#x27;B&#x27; &amp;&amp; input.length() &gt; 0) input.remove(input.length() - 1);
+      else if (k == &#x27;*&#x27;) input += &#x27;.&#x27;;
+      else if (isDigit(k)) input += k;
+
+      display.setCursor(0, 10);
+      display.fillRect(0, 10, SCREEN_WIDTH, 10, SH110X_BLACK);
+      display.setTextColor(SH110X_WHITE);
+      display.print(input);
+      display.display();
+    }
+  }
+  return input.toFloat();
+}
+
+void handleModes() {
+  switch (currentMode) {
+
+    case 2:
+      if (!thresholdAlerted &amp;&amp; totalFlow[2] &gt;= thresholds[2]) {
+        buzzAlert(); thresholdAlerted = true;
+      }
+      break;
+    case 3:
+      if (!thresholdAlerted &amp;&amp; totalFlow[3] &gt;= thresholds[3]) {
+        buzzAlert(); closeValve();thresholdAlerted = true;
+      }
+      break;
+    case 4:
+      if (!thresholdAlerted &amp;&amp; totalFlow[4] &gt;= thresholds[4]) {
+        buzzAlert(); partialValve(); thresholdAlerted = true;
+      }
+      break;
+    case 5:
+      if (!thresholdAlerted &amp;&amp; totalFlow[5] &gt;= VACATION_LIMIT) {
+        buzzAlert(); closeValve();thresholdAlerted = true;
+      }
+      break;
+    case 6:
+      if (flowRate == 0) lastZeroFlowTime = millis();
+      if (millis() - lastZeroFlowTime &gt; 60000 &amp;&amp; !thresholdAlerted) {
+        buzzAlert();
+        display.clearDisplay();
+        display.setTextColor(SH110X_WHITE);
+        display.setCursor(0, 0);
+        display.print(&quot;Leak Suspected!&quot;);
+        display.display();
+        thresholdAlerted = true;
+        leakDetected = true;
+      }
+      break;
+    case 7:
+      leakMonitorEnabled = true;
+      currentMode = 1;
+      displayOverride = true;
+      lastDisplayOverrideTime = millis();
+      break;
+    case 8:
+      leakMonitorEnabled2 = true;
+      currentMode = 1;
+      displayOverride = true;
+      lastDisplayOverrideTime = millis();
+      break;
+    case 9:
+    openValve();
+    currentMode=1;
+    break;
+  }
+}
+
+void leakMonitorBackground() {
+  if (!leakMonitorEnabled) return;
+
+  if (flowRate == 0) {
+    lastZeroFlowTime = millis();
+  } else {
+    if (millis() - lastZeroFlowTime &gt; 60000 &amp;&amp; !thresholdAlerted) {
+      buzzAlert();
+      closeValve();
+      thresholdAlerted = true;
+
+      display.clearDisplay();
+      display.setTextColor(SH110X_WHITE);
+      display.setCursor(0, 0);
+      display.print(&quot;Leak Detected!&quot;);
+      display.display();
+      leakDetected = true;
+    }
+  }
+}
+
+void checkBatteryLevel() {
+  readBatteryVoltage();
+  Serial.print(&quot;Battery Voltage: &quot;);
+  Serial.println(voltage);
+
+  if (voltage &lt; LOW_BATTERY_THRESHOLD) {
+    Serial.println(&quot;Battery too low. Going to sleep...&quot;);
+    display.clearDisplay();display.display();
+    //esp_deep_sleep_start();
+  }
+}
+
+void readBatteryVoltage() {
+  int analogValue = analogRead(BATTERY_PIN);
+  voltage = ((analogValue / ADC_MAX) * 3.3+0.12) * VOLTAGE_DIVIDER_RATIO;
+  //return voltage;
+}
+
+void leakMonitorBackground2() {
+  if (!leakMonitorEnabled2) return;
+
+  if (flowRate &gt;= 0.1 &amp;&amp; flowRate &lt;= 0.9) {
+    if (reducedLeakStartTime == 0) {
+      reducedLeakStartTime = millis();
+    } else if (millis() - reducedLeakStartTime &gt; 60000) {
+      if (!reducedLeakDetected) {
+        reducedLeakDetected = true;
+        buzzAlert();
+        closeValve();
+        thresholdAlerted = true;
+
+        display.clearDisplay();
+        display.setTextColor(SH110X_WHITE);
+        display.setCursor(0, 0);
+        display.print(&quot;Reduced flow leak detected! Valve closed.&quot;);
+        display.display();
+        leakDetected = true;
+      }
+    }
+  } else {
+    reducedLeakStartTime = 0;
+    reducedLeakDetected = false;
+  }
+}</pre>
+<p class="more"><a href="https://github.com/Aadyakanchan26/maker/blob/main/niri/code/IOT3_display2.ino" target="_blank" rel="noopener">Open on GitHub &nearr;</a></p>
 </div>
 
 <p><a href="index.html">&larr; Back to all projects</a></p>
