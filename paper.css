@@ -224,6 +224,12 @@ table.data + .caption { max-width: none; }
 .row .cell > .caption { max-width: none; }
 .row-full > .caption { max-width: none; }
 
+
+/* A heading that opens the text column carries a top margin the picture
+   column does not, which drops the heading below the top of the picture.
+   Nothing that starts the column needs that margin. */
+.side .words > :first-child { margin-top: 0; padding-top: 0; }
+
 @media (max-width: 760px) {
   table.data { font-size: 0.85em; }
   table.data th, table.data td { padding: 4px 5px; }
