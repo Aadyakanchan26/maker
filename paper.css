@@ -23,7 +23,11 @@ a, a:visited { color: #000; }
 a:hover { text-decoration: none; }
 
 /* A link out to the personal site, directly under the title. */
+/* The one coloured thing on the site. Everything else is black on cream,
+   so a deep ink blue marks this as the way off the portfolio without
+   turning the page decorative. */
 .sitelink { margin: 0.4em 0 0; font-size: 0.95em; }
+.sitelink a, .sitelink a:visited { color: #1a4f8a; font-weight: bold; }
 
 /* Tabs across the top, so every project is one click away. */
 .tabs { margin: 0 0 1.8em; padding: 6px 0 10px; border-bottom: 1px solid #ddd9cc; }
