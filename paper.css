@@ -22,6 +22,9 @@ body {
 a, a:visited { color: #000; }
 a:hover { text-decoration: none; }
 
+/* A link out to the personal site, directly under the title. */
+.sitelink { margin: 0.4em 0 0; font-size: 0.95em; }
+
 /* Tabs across the top, so every project is one click away. */
 .tabs { margin: 0 0 1.8em; padding: 6px 0 10px; border-bottom: 1px solid #ddd9cc; }
 .tabs a { margin-right: 18px; white-space: nowrap; }
